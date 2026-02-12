@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#16213e"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="80" rx="12" fill="url(#bg)"/>
+  <text x="24" y="52" font-family="'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace" font-size="32" font-weight="700" fill="#a0a0a0" transform="skewX(-8)">
+    <tspan fill="#6bcf6b">$</tspan>
+    <tspan fill="#e0e0e0"> comsg</tspan>
+  </text>
+</svg>

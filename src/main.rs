@@ -8,9 +8,9 @@ use std::process;
 #[derive(Parser)]
 #[command(name = "comsg", about = "Generate commit messages from git diffs using AI")]
 struct Cli {
-    /// AI provider
-    #[arg(short, long, default_value = "openai")]
-    provider: String,
+    /// AI provider (auto-detected from available API key if not set)
+    #[arg(short, long)]
+    provider: Option<String>,
 
     /// Model override (defaults: gpt-4o for openai, claude-sonnet-4-20250514 for anthropic)
     #[arg(short, long)]
@@ -32,7 +32,18 @@ struct Cli {
 fn main() {
     let cli = Cli::parse();
 
-    let (key, model, provider) = match cli.provider.as_str() {
+    let provider = cli.provider.unwrap_or_else(|| {
+        if cli.openai_api_key.is_some() {
+            "openai".to_string()
+        } else if cli.anthropic_api_key.is_some() {
+            "anthropic".to_string()
+        } else {
+            eprintln!("error: no API key found (set OPENAI_API_KEY or ANTHROPIC_API_KEY)");
+            process::exit(1);
+        }
+    });
+
+    let (key, model, provider) = match provider.as_str() {
         "openai" => {
             let key = cli.openai_api_key.unwrap_or_else(|| {
                 eprintln!("error: OPENAI_API_KEY not set");
